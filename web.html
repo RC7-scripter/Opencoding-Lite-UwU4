@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open Coding Lite</title>
+<style>
+:root{color-scheme:light dark}body{font:16px system-ui;margin:0;padding:12px 12px 90px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0;font:14px/1.5 monospace}
+.you{border-left:4px solid #e0529c;padding-left:8px}.tool{opacity:.65}.error{color:#d33}
+form{position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;padding:12px;background:Canvas}
+textarea{flex:1;font:inherit}button{font:inherit;padding:8px 16px}
+</style>
+<h3>Open Coding Lite</h3><div id="log"></div>
+<form id="f"><textarea id="t" rows="2" placeholder="What should I build?"></textarea><button id="b">Send</button></form>
+<script>
+const token=location.hash.slice(1),H={"X-Token":token};let n=0,asked="";
+const post=(p,d)=>fetch(p,{method:"POST",headers:H,body:JSON.stringify(d)});
+f.onsubmit=async e=>{e.preventDefault();const r=await post("/send",{text:t.value.trim()});if(r.ok)t.value=""};
+async function poll(){
+  try{
+    const r=await fetch("/state?since="+n,{headers:H});
+    if(!r.ok)throw 0;
+    const s=await r.json();
+    for(const e of s.events){const p=document.createElement("pre");p.className=e.kind;p.textContent=e.text;log.append(p);p.scrollIntoView();n++}
+    b.disabled=s.busy;b.textContent=s.busy?"Working":"Send";
+    const q=s.pending;
+    if(q&&q.id!==asked){asked=q.id;await post("/approve",{id:q.id,ok:confirm("Allow?\n"+q.text)})}
+  }catch(e){b.textContent="Offline"}
+  setTimeout(poll,1000)
+}
+poll();
+</script>
