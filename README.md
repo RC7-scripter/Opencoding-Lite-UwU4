@@ -11,11 +11,11 @@ Perlukan API key Gemini dan Python 3.10+.
 
 Windows (PowerShell):
 
-    irm https://raw.githubusercontent.com/RC7-scripter/Opencoding-Lite-UwU/main/install.ps1 | iex
+    irm https://raw.githubusercontent.com/RC7-scripter/Opencoding-Lite-UwU4/main/install.ps1 | iex
 
 Termux, Linux, macOS:
 
-    curl -fsSL https://raw.githubusercontent.com/RC7-scripter/Opencoding-Lite-UwU/main/install.sh | bash
+    curl -fsSL https://raw.githubusercontent.com/RC7-scripter/Opencoding-Lite-UwU4/main/install.sh | bash
 
 Lepas tu taip `ocl`. 30+ tools dan 30+ skills dah siap (`/skills`).
 

@@ -3,7 +3,7 @@
 set -e
 command -v pkg >/dev/null && pkg install -y python git </dev/null
 DIR="$HOME/open-coding-lite"
-[ -d "$DIR" ] || git clone https://github.com/RC7-scripter/Opencoding-Lite-UwU "$DIR" </dev/null
+[ -d "$DIR" ] || git clone https://github.com/RC7-scripter/Opencoding-Lite-UwU4 "$DIR" </dev/null
 BIN="${PREFIX:+$PREFIX/bin}"; BIN="${BIN:-$HOME/.local/bin}"; mkdir -p "$BIN"
 rm -f "$BIN/ocl"
 PY="$(command -v python3 || command -v python)"
